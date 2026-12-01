@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démo Git &amp; JavaScript DOM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <!-- Ce titre sera modifié par JavaScript (exercice 1) -->
+    <h1 id="titre">Bienvenue dans ma démo JavaScript</h1>
+    <p id="sous-titre">Projet Git &amp; DOM – Filière IA, S5</p>
+    <!-- Bouton du mode sombre (ajouté dans la branche feature/mode-sombre) -->
+    <button id="btn-theme" class="btn btn-secondaire">🌙 Mode sombre</button>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- 1. Changer le contenu d'un titre -->
+    <section class="carte" id="carte-titre">
+      <h2>1. Changer le titre</h2>
+      <p>Clique sur le bouton pour modifier le texte du titre en haut de la page.</p>
+      <button id="btn-titre" class="btn">Changer le titre</button>
+    </section>
+
+    <!-- 2. Modifier la couleur / le style d'un élément -->
+    <section class="carte" id="carte-style">
+      <h2>2. Changer le style</h2>
+      <div id="boite" class="boite">Je suis une boîte colorée 🎨</div>
+      <button id="btn-couleur" class="btn">Changer la couleur</button>
+      <button id="btn-classe" class="btn btn-secondaire">Activer / désactiver le style « arrondi »</button>
+      <!-- Événement "change" : on choisit une couleur dans la liste -->
+      <label for="choix-couleur">Choisir une couleur :</label>
+      <select id="choix-couleur">
+        <option value="">-- Choisir --</option>
+        <option value="#e74c3c">Rouge</option>
+        <option value="#2ecc71">Vert</option>
+        <option value="#3498db">Bleu</option>
+        <option value="#f1c40f">Jaune</option>
+      </select>
+    </section>
+
+    <!-- 3. Champ de saisie avec affichage dynamique -->
+    <section class="carte" id="carte-saisie">
+      <h2>3. Affichage dynamique</h2>
+      <label for="saisie">Écris quelque chose :</label>
+      <input type="text" id="saisie" placeholder="Tape ton texte ici...">
+      <p>Tu as écrit : <strong id="affichage">...</strong></p>
+      <p class="petit">Nombre de caractères : <span id="nb-caracteres">0</span></p>
+    </section>
+
+    <!-- 4. Compteur -->
+    <section class="carte" id="carte-compteur">
+      <h2>4. Compteur de clics</h2>
+      <p class="compteur" id="compteur">0</p>
+      <button id="btn-plus" class="btn">+1</button>
+      <button id="btn-reset" class="btn btn-secondaire">Remettre à zéro</button>
+    </section>
+
+    <!-- 5. Validation d'un formulaire -->
+    <section class="carte" id="carte-formulaire">
+      <h2>5. Formulaire avec validation</h2>
+      <!-- novalidate : on désactive la validation du navigateur pour utiliser la nôtre -->
+      <form id="formulaire" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" placeholder="Ton nom">
+        <small class="erreur" id="erreur-nom"></small>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="exemple@mail.com">
+        <small class="erreur" id="erreur-email"></small>
+
+        <label for="mdp">Mot de passe (6 caractères minimum)</label>
+        <input type="password" id="mdp">
+        <small class="erreur" id="erreur-mdp"></small>
+
+        <button type="submit" class="btn">Envoyer</button>
+      </form>
+      <p id="message-formulaire" class="message" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>Projet réalisé avec HTML, CSS et JavaScript natif.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

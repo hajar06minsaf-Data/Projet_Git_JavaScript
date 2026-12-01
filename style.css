@@ -1,0 +1,201 @@
+/* ==========================================================
+   style.css – Mise en forme de la page
+   Les couleurs sont stockées dans des "variables CSS"
+   (--nom) pour pouvoir les changer facilement.
+   ========================================================== */
+
+:root {
+  --couleur-principale: #4f46e5;
+  --couleur-fond: #f3f4f6;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #1f2937;
+  --couleur-erreur: #dc2626;
+  --couleur-succes: #16a34a;
+}
+
+/* Mode sombre : on redéfinit simplement les variables de couleur */
+body.sombre {
+  --couleur-fond: #111827;
+  --couleur-carte: #1f2937;
+  --couleur-texte: #f3f4f6;
+  --couleur-principale: #818cf8;
+}
+
+body.sombre input,
+body.sombre select {
+  background: #374151;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}
+
+/* Réinitialisation simple */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.5;
+}
+
+/* ----- En-tête ----- */
+.entete {
+  background: linear-gradient(135deg, var(--couleur-principale), #7c3aed);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.entete h1 {
+  margin: 0;
+  transition: transform 0.2s;
+}
+
+/* Classe ajoutée par JavaScript quand la souris survole le titre */
+.entete h1.survol {
+  transform: scale(1.05);
+}
+
+/* ----- Mise en page : grille responsive ----- */
+.conteneur {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  background: var(--couleur-carte);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.carte h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: var(--couleur-principale);
+}
+
+/* ----- Boutons ----- */
+.btn {
+  background: var(--couleur-principale);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-secondaire {
+  background: #6b7280;
+}
+
+/* ----- Champs de formulaire ----- */
+label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.55rem;
+  margin-top: 0.25rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--couleur-principale);
+}
+
+/* Classes ajoutées par JavaScript selon la validation */
+input.invalide {
+  border-color: var(--couleur-erreur);
+}
+
+input.valide {
+  border-color: var(--couleur-succes);
+}
+
+.erreur {
+  display: block;
+  min-height: 1.2em;
+  color: var(--couleur-erreur);
+}
+
+.message {
+  font-weight: bold;
+  color: var(--couleur-succes);
+}
+
+.petit {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ----- Boîte colorée (exercice 2) ----- */
+.boite {
+  background: #3498db;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  transition: background 0.3s;
+}
+
+/* Classe activée / désactivée avec classList.toggle() */
+.boite.arrondie {
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- Compteur ----- */
+.compteur {
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 0.5rem 0;
+  color: var(--couleur-principale);
+}
+
+/* ----- Pied de page ----- */
+.pied {
+  text-align: center;
+  padding: 1rem;
+  color: #6b7280;
+}
+
+/* ----- Responsive : petits écrans ----- */
+@media (max-width: 600px) {
+  .entete h1 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    margin-right: 0;
+  }
+}
